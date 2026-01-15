@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mawii Card - Luxury Plaster</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Montserrat', 'sans-serif'],
+            },
+            colors: {
+              gold: {
+                400: '#E5C558',
+                500: '#D4AF37', // Premium Gold
+                600: '#B59021',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #000;
+        font-family: 'Montserrat', sans-serif;
+      }
+      
+      /* Smooth Scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a1a1a; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #D4AF37; 
+        border-radius: 3px;
+      }
+
+      /* Animation Utilities */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 1s ease-out, transform 1s ease-out;
+      }
+      
+      .fade-in-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      /* Carousel Utilities */
+      .carousel-slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 1000ms ease-in-out;
+      }
+      .carousel-slide.active {
+        opacity: 1;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+<body class="antialiased text-gray-100 overflow-x-hidden">
+
+    <!-- Fixed Background with Overlay -->
+    <!-- Updated to Mansion with Pool and Darker Overlay (85% opacity) -->
+    <div class="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat" 
+         style="background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1920&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-black/85 backdrop-blur-[3px]"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main id="app-container" class="relative z-10 min-h-screen flex flex-col items-center justify-start fade-in-up">
+        
+        <div class="w-full max-w-md p-4 flex flex-col gap-4">
+            
+            <!-- Glass Card: Profile & Actions -->
+            <div class="mt-8 mb-2 bg-white/10 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-2xl overflow-hidden">
+                
+                <!-- Profile Section -->
+                <div class="flex flex-col items-center text-center p-6 pb-2">
+                    <div class="relative group cursor-pointer mb-4">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-gold-400 to-gold-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                        <img 
+                          src="perfil1.jpg" 
+                          alt="Endry Herrera" 
+                          class="relative w-32 h-32 rounded-full border-4 border-gold-500 object-cover shadow-lg transform transition-transform duration-300 group-hover:scale-105"
+                        />
+                    </div>
+                    
+                    <h1 class="text-2xl font-bold text-white tracking-wide">Endry Herrera</h1>
+                    
+                    <div class="h-0.5 w-16 bg-gold-500 my-3 rounded-full"></div>
+                    
+                    <h2 class="text-sm uppercase tracking-widest font-semibold text-gold-400 mb-2">
+                        Especialista em Acabamentos de Luxo
+                    </h2>
+                    
+                    <p class="text-gray-300 text-sm italic max-w-xs leading-relaxed">
+                        "Transformando ambientes com acabamentos em gesso."
+                    </p>
+                </div>
+
+                <!-- Action Grid -->
+                <div class="grid grid-cols-2 gap-4 px-6 py-4">
+                    <!-- Button: WhatsApp (Updated Link & Message) -->
+                    <button onclick="window.open('https://wa.me/5517982243969?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento.', '_blank')" 
+                            class="group flex flex-col items-center justify-center p-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold-500/50 rounded-xl backdrop-blur-sm transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer">
+                        <i class="fab fa-whatsapp text-2xl mb-2 text-white/80 group-hover:text-green-400 transition-colors"></i>
+                        <span class="text-xs font-medium text-gray-300 group-hover:text-white uppercase tracking-wider">WhatsApp</span>
+                    </button>
+                    
+                    <!-- Button: Localização (Updated Address) -->
+                    <button onclick="window.open('https://www.google.com/maps/search/?api=1&query=Rua+Anis+Trabulsi+221+Sao+Jose+do+Rio+Preto+SP', '_blank')" 
+                            class="group flex flex-col items-center justify-center p-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold-500/50 rounded-xl backdrop-blur-sm transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer">
+                        <i class="fas fa-map-marker-alt text-2xl mb-2 text-white/80 group-hover:text-blue-400 transition-colors"></i>
+                        <span class="text-xs font-medium text-gray-300 group-hover:text-white uppercase tracking-wider">Localização</span>
+                    </button>
+                </div>
+
+                <!-- Save Contact Button -->
+                <div class="px-6 py-2 pb-6">
+                    <button onclick="downloadVCard()"
+                            class="w-full flex items-center justify-center gap-3 py-4 bg-gold-500 hover:bg-gold-400 text-black font-bold rounded-xl shadow-[0_0_20px_rgba(212,175,55,0.4)] hover:shadow-[0_0_30px_rgba(212,175,55,0.6)] transform transition-all duration-300 hover:-translate-y-1 active:scale-95 uppercase tracking-wider">
+                        <i class="fas fa-user-plus"></i>
+                        Salvar na Agenda
+                    </button>
+                </div>
+            </div>
+
+            <!-- Project Highlight (Carousel) -->
+            <div class="px-2 py-4">
+                <h3 class="text-gold-500 text-xs font-bold uppercase tracking-widest mb-3 pl-1">
+                    Serviços Executados
+                </h3>
+                
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 shadow-xl rounded-2xl overflow-hidden group cursor-pointer hover:bg-white/15 transition-colors duration-300">
+                    <!-- Carousel Container -->
+                    <div class="relative h-56 overflow-hidden" id="image-carousel">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-300 z-10"></div>
+                        
+                        <!-- Slide 1: Modern Living Room -->
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop" class="carousel-slide active" alt="Ambiente 1">
+                        <!-- Slide 2: 3D Wall Detail -->
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop" class="carousel-slide" alt="Ambiente 2">
+                        <!-- Slide 3: Luxury Ceiling -->
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop" class="carousel-slide" alt="Ambiente 3">
+                        <!-- Slide 4: Clean Interior -->
+                        <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?q=80&w=800&auto=format&fit=crop" class="carousel-slide" alt="Ambiente 4">
+                        <!-- Slide 5: Bedroom Finish -->
+                        <img src="quarto.png" class="carousel-slide" alt="Ambiente 5">
+
+                        <div class="absolute top-3 right-3 z-20">
+                            <span class="bg-gold-500 text-black text-[10px] font-bold px-2 py-1 rounded shadow-lg uppercase">
+                                Fino Acabamento
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4">
+                        <h4 class="text-white font-semibold text-lg mb-1">Vários ambientes</h4>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4 line-clamp-2">
+                            Confira os detalhes dos nossos acabamentos em gesso 3D, sancas iluminadas e design de interiores de alto padrão.
+                        </p>
+                        
+                        <button class="flex items-center gap-2 text-gold-500 text-xs font-bold uppercase tracking-wider group-hover:gap-3 transition-all">
+                            Ver Detalhes <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="py-8 flex flex-col items-center justify-center gap-4 text-center">
+                <div class="flex gap-6">
+                    <!-- Instagram Button Configured -->
+                    <a href="https://www.instagram.com/gesso3dveneza?igsh=OThqNmJ4bTNraW5m" target="_blank" class="text-white/60 hover:text-gold-500 transition-colors transform hover:scale-110">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <!-- Facebook Button Configured -->
+                    <a href="https://www.facebook.com/share/1RbnFDaAVm/" target="_blank" class="text-white/60 hover:text-gold-500 transition-colors transform hover:scale-110">
+                        <i class="fab fa-facebook text-2xl"></i>
+                    </a>
+                </div>
+                
+                <div class="text-[10px] text-white/30 uppercase tracking-widest">
+                    <p>mawiicard.com.br</p>
+                    <p class="mt-1">Todos os direitos reservados</p>
+                </div>
+            </footer>
+            
+        </div>
+    </main>
+
+    <!-- Interactions Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Trigger Fade In Animation
+            setTimeout(() => {
+                const appContainer = document.getElementById('app-container');
+                appContainer.classList.add('visible');
+            }, 100);
+
+            // Carousel Logic
+            const slides = document.querySelectorAll('.carousel-slide');
+            let currentSlide = 0;
+
+            if (slides.length > 0) {
+                setInterval(() => {
+                    // Remove active class from current
+                    slides[currentSlide].classList.remove('active');
+                    
+                    // Increment index
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    
+                    // Add active class to new current
+                    slides[currentSlide].classList.add('active');
+                }, 3000); // Change image every 5 seconds
+            }
+        });
+
+        // Function to Generate and Download vCard
+        function downloadVCard() {
+            // vCard Data
+            const vcardData = `BEGIN:VCARD
+VERSION:3.0
+FN:Endry Herrera
+N:Herrera;Endry;;;
+TITLE:Especialista em Acabamentos de Luxo
+TEL;TYPE=CELL:+5517982243969
+URL:https://www.instagram.com/gesso3dveneza?igsh=OThqNmJ4bTNraW5m
+END:VCARD`;
+
+            // Create Blob
+            const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8' });
+            
+            // Create Download Link
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = 'Endry_Herrera_Contato.vcf';
+            
+            // Append, Click, Remove
+            document.body.appendChild(a);
+            a.click();
+            
+            // Cleanup
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
